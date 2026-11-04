@@ -25,9 +25,9 @@ Branch: `/main/using-cesium-map` · Location: Karlsruhe, Germany (~48.89°N, 8.6
 |---|---|
 | ![Chase camera](docs/demo/chasecamera.png) | ![Ego camera](docs/demo/egocam.png) |
 
-**RoadDrivingProxy** *(in progress)* - OSM road vectors fused onto Cesium terrain via height raycasting. Driving physics and mesh refinement are still being tuned.
+**RoadDrivingProxy** - OSM road vectors fused onto Cesium terrain via height raycasting into a drivable proxy mesh. The vehicle uses a real vehicle model, and boundary guard rails keep it inside the drivable area.
 
-| Road proxy debug mesh *(in progress)* |
+| Road proxy debug mesh |
 |---|
 | ![Road proxy - work in progress](docs/demo/cesium-proxy-debug.png) |
 
@@ -176,7 +176,7 @@ Longer-term direction for the full `RealSceneGen` project. Items marked **in pro
 |------|--------|-------|
 | Procedural OSM pipeline (terrain, buildings, roads) | Done | `/main` branch |
 | Cesium photogrammetry streaming | Done | `/main/using-cesium-map` |
-| `RoadDrivingProxy` - vector-to-surface road fusion | **In progress** | OSM + Cesium height raycast; mesh refinement and driving stability ongoing |
+| `RoadDrivingProxy` - vector-to-surface road fusion | Done | OSM + Cesium height raycast; mesh refinement and driving stability ongoing |
 | Cesium branch `TileFetcher` consumer | Planned | Elevation / Street View fetch exists; not wired to scene yet |
 | Traffic vehicles on OSM road graph | Planned | Waypoint-following AI |
 | Pedestrians (NavMesh) | Planned | |
@@ -187,7 +187,7 @@ Longer-term direction for the full `RealSceneGen` project. Items marked **in pro
 | Item | Status | Notes |
 |------|--------|-------|
 | Ego camera + chase camera | Done | HDRP render path |
-| Unity Perception Solo export (RGB, depth, segmentation) | **In progress** | 73-frame test capture working; bbox needs labeled objects |
+| Unity Perception Solo export (RGB, depth, segmentation) | Done (RGB, depth, segmentation) | 73-frame test capture working; bbox needs labeled objects |
 | GNSS from `GPSTracker` / `CesiumGlobeAnchor` | Done | WGS-84 position stream |
 | IMU from rigidbody state | Planned | Acceleration / angular velocity |
 | LiDAR (raycast point cloud) | Planned | |
@@ -209,9 +209,9 @@ Longer-term direction for the full `RealSceneGen` project. Items marked **in pro
 |-----------|--------|
 | Procedural terrain, buildings, roads | Done |
 | Cesium 3D Tiles + WGS-84 anchoring | Done |
-| `RoadDrivingProxy` height fusion | **In progress** |
+| `RoadDrivingProxy` height fusion | Done |
 | Vehicle driving + chase / ego cameras | Done |
-| Unity Perception dataset export | **In progress** | RGB + depth + segmentation recording; bbox labeling next |
+| Unity Perception dataset export | Done (RGB, depth, segmentation) | RGB + depth + segmentation recording; bbox labeling next |
 | Multi-sensor suite (LiDAR, IMU, radar) | Planned |
 | nuScenes / KITTI export | Planned |
 | `validate.py` | Planned |
